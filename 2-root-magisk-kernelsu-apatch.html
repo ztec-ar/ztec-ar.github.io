@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>اختار انهي نوع root؟ Magisk ولا KernelSU ولا APatch | Ztec</title>
+<meta name="description" content="تلات طرق تعمل بيها root للأندرويد: Magisk وKernelSU وAPatch. الفرق بينهم، وإزاي تركّب بأمان، وتختار اللي يناسب موبايلك.">
+<link rel="canonical" href="https://ztec-ar.github.io/root-magisk-kernelsu-apatch.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"اختار انهي نوع root؟ Magisk ولا KernelSU ولا APatch","inLanguage":"ar","datePublished":"2026-12-04","author":{"@type":"Organization","name":"Ztec"}}
+</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="/"><i>Z</i>Ztec</a><nav><a href="/">الرئيسية</a></nav></div></header>
+<main class="wrap">
+<article>
+<h1>اختار انهي نوع root؟ <span class="en">Magisk</span> ولا <span class="en">KernelSU</span> ولا <span class="en">APatch</span></h1>
+<div class="meta"><span class="tag">أندرويد</span><span class="tag">root</span><span class="tag">٤ ديسمبر ٢٠٢٦</span></div>
+
+<div class="watch"><span>▶ شاهد الشرح بالفيديو على قناة Ztec</span><a class="btn" href="https://youtu.be/FgF59H6mtGA">شاهد</a></div>
+
+<p>فيه تلات برامج root للأندرويد: <span class="en">Magisk</span> و<span class="en">KernelSU</span> و<span class="en">APatch</span>. التلاتة هدفهم واحد، بس بطرق مختلفة جداً. في المقال ده هنشوف الفرق بينهم، ونختار اللي يناسب موبايلك.</p>
+
+<div class="note"><strong>تنبيه قبل ما تبدأ:</strong> root معناه إنك تاخد صلاحيات المدير على جهازك. وعلشان تعمل كده لازم تفتح <span class="en">bootloader</span>، وده ممكن يلغي الضمان، وبعض تطبيقات البنوك ممكن تتأثر. فكر كويس قبل ما تبدأ. المحتوى هنا للتعليم فقط.</div>
+
+<h2>تحضيرات لازم تجهزها</h2>
+<ul>
+<li>أداتين: <span class="en">ADB</span> و<span class="en">fastboot</span>، وكابل USB كويس، وكمبيوتر. لو مش عارف تتعامل معاهم، اتعلمهم الأول.</li>
+<li>نسخة احتياطية من صورك وملفاتك المهمة، لأن الفلاش ممكن يمسح بيانات الموبايل.</li>
+<li>نسخة من ملف البوت الأصلي (<span class="en">boot image</span>). لو حصل <span class="en">bootloop</span>، ترجّع النسخة دي بـ <span class="en">fastboot</span> وكل حاجة تمشي زي الأول.</li>
+<li>ملف البوت لازم يكون من نفس إصدار السيستم اللي عندك. معظم الموبايلات الجديدة فيها حماية ضد الرجوع لنسخة أقدم، فلو الملف تاريخ الأمان بتاعه أقدم من اللي على موبايلك ممكن الموبايل يرفضه.</li>
+</ul>
+
+<h2>الفكرة المشتركة</h2>
+<p>التلاتة بتتركب بنفس الفكرة: بتعدّل ملف من ملفات البوت، وبعدين تفلاشه بأداة <span class="en">fastboot</span>. الفرق الحقيقي هو: root بييجي منين؟</p>
+
+<section class="tool m"><h2><span class="ic en">M</span><span class="en">Magisk</span></h2>
+<p><span class="en">Magisk</span> بيعدّل <span class="en">ramdisk</span>، وده الجزء الصغير اللي بيشتغل أول ما الموبايل يفتح، قبل ما أندرويد نفسه يقوم. فبيضيف root من غير ما يغيّر ملفات السيستم.</p>
+<ul>
+<li>بيشتغل على أندرويد ٧ وأحدث، يعني تقريباً أي موبايل.</li>
+<li>فيه <span class="en">Zygisk</span> مدمج للموديولات اللي بتشتغل جوه التطبيقات.</li>
+<li>عنده خطوات مخصوصة لموبايلات سامسونج.</li>
+<li>معظم الموديولات متكتبة له.</li>
+</ul>
+
+</section>
+<section class="tool k"><h2><span class="ic en">K</span><span class="en">KernelSU</span></h2>
+<p>هنا root مش جاي من <span class="en">ramdisk</span>، لكن من جوه نواة لينكس نفسها. وهو بيشتغل في وضع النواة، لأجهزة <span class="en">GKI</span>.</p>
+<p><span class="en">GKI</span> معناها صورة النواة العامة. وأغلب الموبايلات اللي نزلت بأندرويد ١٢ أو أحدث بتستخدمها. لو موبايلك منهم، يبقى فرصتك في <span class="en">KernelSU</span> أحسن.</p>
+<ul>
+<li>لما تثبت تطبيق <span class="en">KernelSU</span>: لو كتب <span class="en">Unsupported</span>، يبقى جهازك مش مدعوم. ولو كتب <span class="en">Not installed</span>، يبقى جهازك مدعوم وتقدر تكمل.</li>
+<li>عنده <span class="en">App Profile</span>: تحدد لكل تطبيق بالظبط إيه المسموح له يعمله بـ root.</li>
+<li>الموديولات شبه موديولات <span class="en">Magisk</span>، بس محتاج تركب <span class="en">Metamodule</span> علشان التعديلات على السيستم، و<span class="en">Zygisk</span> بيتركب كموديول لوحده.</li>
+<li>بيتركب بوضعين: وضع <span class="en">LKM</span> بيسيب نواتك الأصلية وبيحمّل عليها موديول، ووضع <span class="en">GKI</span> بيستبدل النواة. المشروع بيوصي بـ <span class="en">LKM</span>. وصور وضع <span class="en">GKI</span> الجاهزة وقفت من الإصدار ٣، فلازم نسخ تانية أو تبنيها بنفسك.</li>
+<li>محتاج الكود المصدري لنواة جهازك في بعض الحالات، وده مش دايماً متاح.</li>
+</ul>
+
+</section>
+<section class="tool a"><h2><span class="ic en">A</span><span class="en">APatch</span></h2>
+<p><span class="en">APatch</span> بيجمع الاتنين: طريقة التركيب السهلة بملف البوت زي <span class="en">Magisk</span>، وقوة تعديل النواة زي <span class="en">KernelSU</span>. بيعدّل النواة مباشرة، ومحتاج بس ملف البوت الأصلي.</p>
+<ul>
+<li>بيدعم نوعين موديولات: موديولات عادية شبه <span class="en">Magisk</span> اسمها <span class="en">APM</span>، وموديولات نواة اسمها <span class="en">KPM</span> بتشغّل كود جوه النواة نفسها.</li>
+<li>من أول ما تثبته بتختار <span class="en">SuperKey</span>: باسورد من ٨ لـ ٦٣ حرف ورقم، وهو اللي بيتحكم في صلاحيات root. متنساهوش، ومتديهوش لأي حد.</li>
+<li>بيشتغل بس على أجهزة <span class="en">ARM64</span>، ونواة من ٣.١٨ لحد ٦.١٢، ولازم النواة تكون مبنية بخيار <span class="en">KALLSYMS</span> مفعّل.</li>
+</ul>
+
+</section>
+<h2>مقارنة سريعة</h2>
+<div class="tblwrap"><table>
+<tr><th>الأداة</th><th>القوة</th><th>الشروط</th></tr>
+<tr><td class="en">Magisk</td><td>أوسع توافق وأسهل خطوات</td><td>أندرويد ٧ وأحدث</td></tr>
+<tr><td class="en">KernelSU</td><td>تحكم أدق في كل تطبيق</td><td>نواة مدعومة (غالباً <span class="en">GKI</span>)</td></tr>
+<tr><td class="en">APatch</td><td>موديولات نواة (<span class="en">KPM</span>)</td><td><span class="en">ARM64</span> ونواة ٣.١٨ إلى ٦.١٢</td></tr>
+</table></div>
+
+<h2>تختار انهي واحد؟</h2>
+<div class="pick"><ul style="list-style:none;padding:0;margin:0;display:grid;gap:12px">
+<li><strong><span class="en">Magisk</span></strong> لو دي أول مرة تعمل root، أو موبايلك قديم، أو سامسونج. وهو الأأمن لو هتتبع شرح خطوة بخطوة.</li>
+<li><strong><span class="en">KernelSU</span></strong> لو نواة موبايلك مدعومة، وعايز تحكم دقيق في كل تطبيق بيطلب root.</li>
+<li><strong><span class="en">APatch</span></strong> لو موبايلك <span class="en">ARM64</span>، و<span class="en">KernelSU</span> مش بيدعم نواته، ومرتاح تتعامل مع الـ <span class="en">SuperKey</span>.</li>
+</ul>
+
+<h2>ليه فيه تلات طرق أصلاً؟</h2>
+<p>لأن كل واحد حل مشكلة. <span class="en">Magisk</span> حل مشكلة التوافق وسهولة التركيب. <span class="en">KernelSU</span> جاب تحكم أعمق من جوه النواة. و<span class="en">APatch</span> جاب تعديل النواة من غير الكود المصدري. وده بيفسر ليه مفيش واحد أحسن في كل حاجة.</p>
+
+<h2>تحذيرات مهمة</h2>
+<div class="note">
+<ul>
+<li>مينفعش تركب أكتر من واحد مع بعض. كل واحد بيغيّر في طريقة بدء التشغيل، والاتنين مع بعض ممكن يمنعوا الموبايل من الفتح. شيل القديم بالكامل، وتأكد إن الموبايل بيفتح عادي، وبعدين ركّب الجديد.</li>
+<li>لو عايز تنتقل من <span class="en">Magisk</span> لأداة تانية، استخدم <span class="en">Complete uninstall</span> من تطبيق <span class="en">Magisk</span> الأول. ده هيشيل الموديولات كمان، فهتحتاج تركبها تاني.</li>
+<li>التلاتة مجانيين ومفتوحين المصدر. ولو حد طلب منك فلوس مقابلهم، دي علامة مش كويسة.</li>
+<li>جرّب على موبايل احتياطي لو أمكن، ومتجربش على موبايلك الأساسي.</li>
+</ul>
+</div>
+
+<h2>الخلاصة</h2>
+<p><span class="en">Magisk</span> لو عايز أوسع توافق وأسهل خطوات. <span class="en">KernelSU</span> لو عايز تحكم دقيق في كل تطبيق. و<span class="en">APatch</span> لو عايز موديولات نواة وجهازك بيدعمه.</p>
+<p>لو المقال فادك، اشترك في قناة Ztec على يوتيوب، وقولّي في التعليقات تحب المقارنة الجاية تبقى على إيه.</p>
+</article>
+</main>
+<footer>المحتوى للتعليم فقط. root بيغيّر في جهازك، فاعمل نسخة احتياطية الأول.</footer>
+</body>
+</html>
