@@ -5,14 +5,15 @@
   "sha256": "a8055cf1cac0f4ec3297f033ef6c3a8adbf012d3d63109979524042ebe239075",
   "size": 23436130,
   "windows": {
-    "version": "1.2.2",
-    "url": "https://ztec-ar.github.io/5-ZiadTunnel-1.2.2-31c4b787.exe",
-    "sha256": "8d7ce943f02be20c9615e3ca20de8c0427a28542cd0e6e31512c0c1c419a2def",
-    "size": 13599232,
+    "version": "1.2.7",
+    "url": "https://ztec-ar.github.io/1-ZiadTunnel-1.2.7-2abb5f09.exe",
+    "sha256": "bd8a0464cc4364b0cff33c7642b96ba0cb2ae6aeef74557ce1785cef287f3ee3",
+    "size": 13566976,
     "notes": [
-      "Minimising keeps it in the tray with the tunnel running.",
-      "Closing asks whether to quit or stay in the tray.",
-      "An update box shows what is new and installs it in one click."
+      "The logo is now the same mark the phone app shows, including the taskbar and the shortcut.",
+      "A menu in the header, the same one the phone has.",
+      "The server card reads Secure server and the network card shows the SNI and transport, like the phone.",
+      "Updates install themselves now, and finish on the next launch if they could not."
     ]
   }
 }
