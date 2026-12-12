@@ -5,14 +5,13 @@
   "sha256": "a8055cf1cac0f4ec3297f033ef6c3a8adbf012d3d63109979524042ebe239075",
   "size": 23436130,
   "windows": {
-    "version": "1.2.2",
-    "url": "https://ztec-ar.github.io/5-ZiadTunnel-1.2.2-31c4b787.exe",
-    "sha256": "8d7ce943f02be20c9615e3ca20de8c0427a28542cd0e6e31512c0c1c419a2def",
-    "size": 13599232,
+    "version": "1.2.3",
+    "url": "https://ztec-ar.github.io/1-ZiadTunnel-1.2.3-47919e09.exe",
+    "sha256": "bcf06044975ab0e3ac950859cce548473883e402a4cd3e4942f807f93bb967ae",
+    "size": 13604352,
     "notes": [
-      "Minimising keeps it in the tray with the tunnel running.",
-      "Closing asks whether to quit or stay in the tray.",
-      "An update box shows what is new and installs it in one click."
+      "Connected shows one speed figure measured once, not a number that keeps changing.",
+      "Smaller packets on the tunnel, so heavy pages stop hanging and downloads run faster."
     ]
   }
 }
