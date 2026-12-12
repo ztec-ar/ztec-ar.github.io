@@ -1,0 +1,7 @@
+{
+  "configVersion": 1,
+  "sni": "ea.com",
+  "transport": "tls",
+  "port": 8443,
+  "message": ""
+}
