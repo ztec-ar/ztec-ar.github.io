@@ -5,15 +5,16 @@
   "sha256": "a8055cf1cac0f4ec3297f033ef6c3a8adbf012d3d63109979524042ebe239075",
   "size": 23436130,
   "windows": {
-    "version": "1.3.0",
-    "url": "https://ztec-ar.github.io/1-ZiadTunnel-1.3.0-c7407db3.exe",
-    "sha256": "2fc57346ed14b8910c171863d35b639d9a045775bd6b1239f008d5528e1df81c",
-    "size": 13597184,
+    "version": "1.3.2",
+    "url": "https://ztec-ar.github.io/2-ZTunnelVPN-1.3.2-39e3a004.exe",
+    "sha256": "6e04d384b4129beb29103aab62e91f8cc1167cbbbe6ae29593941e1493d2a643",
+    "size": 13651456,
     "notes": [
-      "Minimise now sends the app to the taskbar instead of the tray.",
-      "The tray icon only exists while the app is in the tray.",
-      "A session data counter.",
-      "The DNS picker."
+      "If the first route does not answer, the app tries the next one by itself.",
+      "It remembers the route that worked and starts there next time.",
+      "Presses no longer skip the retry delay.",
+      "Minimise goes to the taskbar; the tray icon only exists while the app is in the tray.",
+      "A session data counter, and a DNS picker."
     ]
   }
 }
