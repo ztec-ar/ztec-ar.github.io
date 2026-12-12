@@ -5,10 +5,10 @@
   "sha256": "a8055cf1cac0f4ec3297f033ef6c3a8adbf012d3d63109979524042ebe239075",
   "size": 23436130,
   "windows": {
-    "version": "1.2.7",
-    "url": "https://ztec-ar.github.io/1-ZiadTunnel-1.2.7-2abb5f09.exe",
-    "sha256": "bd8a0464cc4364b0cff33c7642b96ba0cb2ae6aeef74557ce1785cef287f3ee3",
-    "size": 13566976,
+    "version": "1.2.9",
+    "url": "https://ztec-ar.github.io/2-ZiadTunnel-1.2.9-4de97cfd.exe",
+    "sha256": "8312ad55ef1a897bc404cd886db026473b62e5006d9077ba2524419b5cd779e0",
+    "size": 13597184,
     "notes": [
       "The logo is now the same mark the phone app shows, including the taskbar and the shortcut.",
       "A menu in the header, the same one the phone has.",
