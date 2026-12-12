@@ -5,15 +5,15 @@
   "sha256": "a8055cf1cac0f4ec3297f033ef6c3a8adbf012d3d63109979524042ebe239075",
   "size": 23436130,
   "windows": {
-    "version": "1.2.9",
-    "url": "https://ztec-ar.github.io/2-ZiadTunnel-1.2.9-4de97cfd.exe",
-    "sha256": "8312ad55ef1a897bc404cd886db026473b62e5006d9077ba2524419b5cd779e0",
+    "version": "1.3.0",
+    "url": "https://ztec-ar.github.io/1-ZiadTunnel-1.3.0-c7407db3.exe",
+    "sha256": "2fc57346ed14b8910c171863d35b639d9a045775bd6b1239f008d5528e1df81c",
     "size": 13597184,
     "notes": [
-      "The logo is now the same mark the phone app shows, including the taskbar and the shortcut.",
-      "A menu in the header, the same one the phone has.",
-      "The server card reads Secure server and the network card shows the SNI and transport, like the phone.",
-      "Updates install themselves now, and finish on the next launch if they could not."
+      "Minimise now sends the app to the taskbar instead of the tray.",
+      "The tray icon only exists while the app is in the tray.",
+      "A session data counter.",
+      "The DNS picker."
     ]
   }
 }
