@@ -8,6 +8,12 @@
 <link rel="canonical" href="https://ztec-ar.github.io/magisk-root.html">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<style>
+  .cmd{display:block;direction:ltr;text-align:left;background:#f4f6f9;border:1px solid var(--br);border-radius:10px;
+    padding:8px 12px;margin:8px 0;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14.5px;
+    line-height:1.7;overflow-x:auto;white-space:pre}
+  article a{overflow-wrap:anywhere}
+</style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Article","headline":"ماجيسك: الرابط الرسمي وإزاي تركبه من غير ما تخسر جهازك","inLanguage":"ar","datePublished":"2026-12-28","author":{"@type":"Organization","name":"Ztec"}}
 </script>
@@ -50,11 +56,11 @@
 <p>٢. اضغط <b>Install</b> في كارت ماجيسك، واختار <b>Patch firmware / image</b>. لو بتعدّل صورة ريكفري، علّم على <b>Recovery Mode</b> الأول.</p>
 <p>٣. اختار مصدر الصورة: من التخزين (صورة <span class="en">.img</span> أو ملف <span class="en">OTA .zip</span> أو <span class="en">payload.bin</span> أو صورة مصنع)، أو لينك <span class="en">HTTPS</span> مباشر، أو على أجهزة بيكسل تحميل صورة المصنع تلقائي.</p>
 <p>٤. ابدأ التثبيت، ولما يخلص اسحب الملف المعدّل على الكمبيوتر:<br>
-<span class="en">adb pull /sdcard/Download/magisk_patched-[version]_[random].img</span></p>
+<code class="cmd">adb pull /sdcard/Download/magisk_patched-[version]_[random].img</code></p>
 <p>٥. ريبوت لـ<span class="en">fastboot</span> وفلش الصورة في البارتيشن الصح حسب جهازك:<br>
-<span class="en">fastboot flash boot /path/to/magisk_patched.img</span><br>
+<code class="cmd">fastboot flash boot /path/to/magisk_patched.img</code>
 أو <span class="en">init_boot</span> أو <span class="en">vendor_boot</span> أو <span class="en">recovery</span> بدل <span class="en">boot</span> لو ده اللي عندك.</p>
-<p>٦. اختياري: لو جهازك فيه بارتيشن <span class="en">vbmeta</span> منفصل، ينفع تعدّله بالأمر <span class="en">fastboot flash vbmeta --disable-verity --disable-verification vbmeta.img</span> — وخد بالك إن الخطوة دي ممكن تمسح البيانات.</p>
+<p>٦. اختياري: لو جهازك فيه بارتيشن <span class="en">vbmeta</span> منفصل، ينفع تعدّله بالأمر <code class="cmd">fastboot flash vbmeta --disable-verity --disable-verification vbmeta.img</code> — وخد بالك إن الخطوة دي ممكن تمسح البيانات.</p>
 <p>٧. ريبوت. افتح التطبيق، ولو ظهرت رسالة بطلب إصلاح البيئة اضغط عليها واستنى الريبوت اللي بعدها.</p>
 <div class="note"><b>أهم تحذير في التوثيق:</b> عمرك ما تفلش صورة معدّلة من حد تاني، ولا تعدّل صورة على جهاز تاني، حتى لو نفس الموديل. لازم الصورة تتعدّل على نفس الجهاز اللي هتشتغل عليه، وإلا ممكن تحتاج مسح كامل للبيانات عشان ترجّعه.</div>
 
@@ -65,7 +71,7 @@
 <h2>لو الجهاز مقلبش</h2>
 <p><b>حماية البوتلوب:</b> ماجيسك فيه حماية مدمجة. لو الجهاز فشل يكمّل البوت مرتين ورا بعض، بيدخل <span class="en">Safe Mode</span> في المرة اللي بعدها، وبيعطّل كل الموديولات و<span class="en">Zygisk</span> عشان يقدر يفتح عادي.</p>
 <p><b>لو الجهاز واقف قبل ما الحماية تشتغل:</b> وصّله بالكمبيوتر، اتأكد إنه ظاهر بـ<span class="en">adb devices</span>، وبعدين:<br>
-<span class="en">adb shell magisk --remove-modules</span><br>
+<code class="cmd">adb shell magisk --remove-modules</code><br>
 ده بيشيل كل الموديولات ويعمل ريبوت لوحده.</p>
 <p><b>لو مفيش <span class="en">USB debugging</span> والجهاز مش بيفتح:</b> ينفع تدخل <span class="en">Safe Mode</span> بزرار الفوليوم داون وقت البوت. خد بالك إن ماجيسك بيقرا الزرار قبل أندرويد، فالتوقيت اللي في الشروحات القديمة غالبًا متأخر: اضغط الفوليوم داون قبل ما الأنيميشن يظهر بشوية، وسيبه لما الجهاز يكمّل.</p>
 <p><b>لو المشكلة من صورة البوت نفسها مش من موديول:</b> رجّع صورة البوت الأصلية من نفس نسخة الفيرموير بنفس أمر الفلاش (<span class="en">fastboot flash boot boot.img</span>)، وبعدها ابدأ من الأول. ولو الجهاز فاتح عادي وعايز تفك ماجيسك خلاص، فده من التطبيق نفسه بـ<b>Complete Uninstall</b>.</p>
