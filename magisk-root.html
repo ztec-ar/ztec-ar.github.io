@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ماجيسك: الرابط الرسمي وإزاي تركبه من غير ما تخسر جهازك | Ztec</title>
+<meta name="description" content="رابط ماجيسك الرسمي من GitHub، متطلبات التركيب (بوت لودر مفتوح وصورة البوت بتاعت نسختك)، الخطوات بالترتيب، إزاي تتأكد إنه اشتغل، وإزاي ترجّع جهازك لو مقلبش.">
+<link rel="canonical" href="https://ztec-ar.github.io/magisk-root.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"ماجيسك: الرابط الرسمي وإزاي تركبه من غير ما تخسر جهازك","inLanguage":"ar","datePublished":"2026-12-28","author":{"@type":"Organization","name":"Ztec"}}
+</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="/"><i>Z</i>Ztec</a><nav><a href="/">الرئيسية</a></nav></div></header>
+<main class="wrap">
+<article>
+<h1>ماجيسك: الرابط الرسمي وإزاي تركبه من غير ما تخسر جهازك</h1>
+<div class="meta"><span class="tag">أندرويد</span><span class="tag">root</span><span class="tag">٢٨ ديسمبر ٢٠٢٦</span></div>
+
+<p>واحد من الكومنتات طلب رابط تطبيق ماجيسك، فالمقال ده فيه الرابط الرسمي وكل اللي محتاجه بعده: المتطلبات، الخطوات بالترتيب، إزاي تتأكد إنه اشتغل، وإيه تعمله لو الجهاز مقلبش.</p>
+
+<h2>ماجيسك إيه أصلاً؟</h2>
+<p>ماجيسك أداة روت لأندرويد، بس بطريقة مختلفة عن الروت القديم. هو مش بيلعب في بارتيشنات النظام المقفولة، ولا بيحط ملفات جوه <span class="en">/system</span>. اللي بيعمله إنه بيعدّل صورة البوت بتاعت جهازك، وبعد كده كل حاجة بتحصل من جوه النظام نفسه: صلاحية روت بتدّيها لكل تطبيق لوحده، وموديولات بتضيف أو تعدّل حاجات، و<span class="en">Zygisk</span> اللي بيشغّل الكود جوه التطبيقات.</p>
+<p>وعشان كده فيه ميزة مهمة: لما تفكّه أو تعمل تحديث نظام، مش بيسيب أثر في البارتيشنات الأصلية. وبرضه عشان كده مفيش «روت مؤقت» من نوعه: التعديل دائم لحد ما ترجّع صورة البوت الأصلية.</p>
+<p>التحذيرات قبل أي حاجة: فتح البوت لودر بيمسح بيانات الجهاز، وبعض الشركات بيلغي الضمان (سامسونج بتلغي <span class="en">Knox</span> نهائي)، وتطبيقات البنوك والمحافظ ممكن ترفض تشتغل على جهاز متجذّر.</p>
+<p>ولو لسه بتقارن بين ماجيسك و<span class="en">KernelSU</span> و<span class="en">APatch</span>، فيه مقال على الموقع بيقارنهم: <a href="root-magisk-kernelsu-apatch.html">اختار أنهي نوع root؟</a></p>
+
+<h2>الرابط الرسمي</h2>
+<p>المصدر الوحيد الرسمي هو صفحة الإصدارات على GitHub بتاعة المطوّر <span class="en">topjohnwu</span>. أي رابط تاني، من تليجرام أو مواقع تحميل <span class="en">APK</span>، مش مضمون وممكن يكون فيه أي حاجة.</p>
+<p>صفحة الإصدارات (بتفتح على أحدث إصدار دايمًا):<br>
+<a href="https://github.com/topjohnwu/Magisk/releases/latest">github.com/topjohnwu/Magisk/releases/latest</a></p>
+<p>أحدث إصدار وقت كتابة المقال: <b>v31.1</b>، نزل ٢٥ أكتوبر ٢٠٢٦، وملف التطبيق اسمه <span class="en">Magisk-v31.1.apk</span> وحجمه حوالي ١٠ ميجا. اللينك المباشر:<br>
+<a href="https://github.com/topjohnwu/Magisk/releases/download/v31.1/Magisk-v31.1.apk">github.com/topjohnwu/Magisk/releases/download/v31.1/Magisk-v31.1.apk</a></p>
+<div class="note">لو بتقرا المقال ده بعد شهور، افتح صفحة <span class="en">releases/latest</span> بدل اللينك المباشر، عشان تاخد آخر نسخة.</div>
+
+<h2>قبل ما تبدأ</h2>
+<ul>
+<li><b>البوت لودر مفتوح.</b> ده شرط أساسي، وطريقة فتحه بتختلف من جهاز لجهاز.</li>
+<li><b>أدوات الكمبيوتر:</b> <span class="en">adb</span> و<span class="en">fastboot</span>. شرح ماجيسك الرسمي بيفترض إنك عارف تستخدمهم.</li>
+<li><b>صورة البوت بتاعت نسختك بالظبط:</b> <span class="en">boot.img</span> أو <span class="en">init_boot.img</span> أو <span class="en">vendor_boot.img</span> من نفس البيلد اللي على جهازك، أو ملف الفيرموير الرسمي كامل.</li>
+<li><b>نسخة احتياطية.</b> ممكن تحتاج تمسح البيانات، خصوصًا على سامسونج.</li>
+<li><b>لو جهازك سامسونج:</b> <span class="en">Knox</span> هيتلغي نهائي، وأول تثبيت لازمه مسح كامل للبيانات.</li>
+<li><b>لو جهازك مفيهوش <span class="en">boot ramdisk</span>:</b> التطبيق بيقولك <span class="en">Ramdisk: No</span>، وساعتها الطريقة مختلفة (ماجيسك في الريكفري) ولازم تقرا قسمها في التوثيق الرسمي قبل ما تبدأ.</li>
+</ul>
+
+<h2>الخطوات</h2>
+<p>١. ريّب التطبيق من اللينك الرسمي وافتحه. في الشاشة الرئيسية هتشوف بيانات جهازك، ومنها <span class="en">Ramdisk</span>: لو <span class="en">Yes</span> هتعدّل صورة البوت، ولو <span class="en">No</span> ارجع لقسم ماجيسك في الريكفري في التوثيق.</p>
+<p>٢. اضغط <b>Install</b> في كارت ماجيسك، واختار <b>Patch firmware / image</b>. لو بتعدّل صورة ريكفري، علّم على <b>Recovery Mode</b> الأول.</p>
+<p>٣. اختار مصدر الصورة: من التخزين (صورة <span class="en">.img</span> أو ملف <span class="en">OTA .zip</span> أو <span class="en">payload.bin</span> أو صورة مصنع)، أو لينك <span class="en">HTTPS</span> مباشر، أو على أجهزة بيكسل تحميل صورة المصنع تلقائي.</p>
+<p>٤. ابدأ التثبيت، ولما يخلص اسحب الملف المعدّل على الكمبيوتر:<br>
+<span class="en">adb pull /sdcard/Download/magisk_patched-[version]_[random].img</span></p>
+<p>٥. ريبوت لـ<span class="en">fastboot</span> وفلش الصورة في البارتيشن الصح حسب جهازك:<br>
+<span class="en">fastboot flash boot /path/to/magisk_patched.img</span><br>
+أو <span class="en">init_boot</span> أو <span class="en">vendor_boot</span> أو <span class="en">recovery</span> بدل <span class="en">boot</span> لو ده اللي عندك.</p>
+<p>٦. اختياري: لو جهازك فيه بارتيشن <span class="en">vbmeta</span> منفصل، ينفع تعدّله بالأمر <span class="en">fastboot flash vbmeta --disable-verity --disable-verification vbmeta.img</span> — وخد بالك إن الخطوة دي ممكن تمسح البيانات.</p>
+<p>٧. ريبوت. افتح التطبيق، ولو ظهرت رسالة بطلب إصلاح البيئة اضغط عليها واستنى الريبوت اللي بعدها.</p>
+<div class="note"><b>أهم تحذير في التوثيق:</b> عمرك ما تفلش صورة معدّلة من حد تاني، ولا تعدّل صورة على جهاز تاني، حتى لو نفس الموديل. لازم الصورة تتعدّل على نفس الجهاز اللي هتشتغل عليه، وإلا ممكن تحتاج مسح كامل للبيانات عشان ترجّعه.</div>
+
+<h2>إزاي تتأكد إنه اشتغل</h2>
+<p>افتح تطبيق ماجيسك: كارت ماجيسك لازم يعرض رقم النسخة المثبتة. لو ظاهر رقم النسخة يبقى التثبيت نجح.</p>
+<p>اختبار عملي: جرّب تطبيق بيطلب روت، أو من الكمبيوتر اكتب <span class="en">adb shell</span> وبعدها <span class="en">su</span>. المفروض يظهرلك على الموبايل طلب صلاحية من ماجيسك، ولما توافق يبقى الروت شغال.</p>
+
+<h2>لو الجهاز مقلبش</h2>
+<p><b>حماية البوتلوب:</b> ماجيسك فيه حماية مدمجة. لو الجهاز فشل يكمّل البوت مرتين ورا بعض، بيدخل <span class="en">Safe Mode</span> في المرة اللي بعدها، وبيعطّل كل الموديولات و<span class="en">Zygisk</span> عشان يقدر يفتح عادي.</p>
+<p><b>لو الجهاز واقف قبل ما الحماية تشتغل:</b> وصّله بالكمبيوتر، اتأكد إنه ظاهر بـ<span class="en">adb devices</span>، وبعدين:<br>
+<span class="en">adb shell magisk --remove-modules</span><br>
+ده بيشيل كل الموديولات ويعمل ريبوت لوحده.</p>
+<p><b>لو مفيش <span class="en">USB debugging</span> والجهاز مش بيفتح:</b> ينفع تدخل <span class="en">Safe Mode</span> بزرار الفوليوم داون وقت البوت. خد بالك إن ماجيسك بيقرا الزرار قبل أندرويد، فالتوقيت اللي في الشروحات القديمة غالبًا متأخر: اضغط الفوليوم داون قبل ما الأنيميشن يظهر بشوية، وسيبه لما الجهاز يكمّل.</p>
+<p><b>لو المشكلة من صورة البوت نفسها مش من موديول:</b> رجّع صورة البوت الأصلية من نفس نسخة الفيرموير بنفس أمر الفلاش (<span class="en">fastboot flash boot boot.img</span>)، وبعدها ابدأ من الأول. ولو الجهاز فاتح عادي وعايز تفك ماجيسك خلاص، فده من التطبيق نفسه بـ<b>Complete Uninstall</b>.</p>
+
+<h2>قبل تحديثات النظام</h2>
+<p>على أجهزة <span class="en">A/B</span>، الترتيب الصح: من التطبيق <b>Uninstall → Restore Images</b> (من غير ريبوت)، نزّل تحديث النظام عادي من غير ما تدوس «إعادة التشغيل»، وبعدين من التطبيق <b>Install → Install to Inactive Slot</b>، وبعد ما يخلص اعمل ريبوت من شاشة التحديث. لو دوست ريبوت قبل خطوة التثبيت، ماجيسك هيتشال.</p>
+
+<h2>الخلاصة</h2>
+<p>نزّل من صفحة الإصدارات الرسمية بس، اتأكد إن بوت لودر جهازك مفتوح ومعاك صورة البوت بتاعت نسختك بالظبط، عدّل الصورة على نفس الجهاز، وسيب صورة البوت الأصلية في مكان آمن قبل ما تبدأ. لو حصلت مشكلة، ماجيسك نفسه فيه طرق رجوع، وأولها حماية البوتلوب و<span class="en">magisk --remove-modules</span>.</p>
+<p>التوثيق الرسمي اللي بنى عليه المقال ده:<br>
+<a href="https://topjohnwu.github.io/Magisk/install.html">topjohnwu.github.io/Magisk/install.html</a> — التركيب<br>
+<a href="https://topjohnwu.github.io/Magisk/faq.html">topjohnwu.github.io/Magisk/faq.html</a> — البوتلوب والموديولات<br>
+<a href="https://topjohnwu.github.io/Magisk/ota.html">topjohnwu.github.io/Magisk/ota.html</a> — تحديثات النظام</p>
+</article>
+</main>
+<footer>المحتوى للتعليم فقط. جرّب بحذر.</footer>
+</body>
+</html>
